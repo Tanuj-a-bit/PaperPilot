@@ -10,7 +10,7 @@ from pydantic import BaseModel
 import os
 
 from src.apis.unified_search import search_academic_papers
-from src.features.core_features import live_arxiv_qa, live_compare_arxiv, live_research_gaps
+from src.features.core_features import live_academic_qa, live_compare_papers, live_research_gaps
 from src.features.roadmap import generate_phd_roadmap
 
 app = FastAPI(title="PaperPilot API")
@@ -65,7 +65,7 @@ def create_roadmap(req: RoadmapRequest):
 @app.post("/api/qa")
 def ask_question(req: QARequest):
     try:
-        result = live_arxiv_qa(req.question, topic=req.topic)
+        result = live_academic_qa(req.question, topic=req.topic)
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -73,7 +73,7 @@ def ask_question(req: QARequest):
 @app.post("/api/compare")
 def compare(req: CompareRequest):
     try:
-        result = live_compare_arxiv(req.papers)
+        result = live_compare_papers(req.papers)
         return {"comparison": result}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
